@@ -3,9 +3,9 @@ import axios from "axios";
 const api = axios.create({
     baseURL:
         process.env.REACT_APP_API_URL ||
-        "http://localhost:8080/api",
+        "https://grocify-backend-9n0i.onrender.com/api",
 
-    timeout: 15000,
+    timeout: 30000,
 
     headers: {
         Accept: "application/json",
@@ -15,14 +15,11 @@ const api = axios.create({
 // JWT Authentication
 api.interceptors.request.use(
     (config) => {
-
         const token = localStorage.getItem("token");
 
         if (token) {
             config.headers = config.headers || {};
-
-            config.headers.Authorization =
-                `Bearer ${token}`;
+            config.headers.Authorization = `Bearer ${token}`;
         }
 
         return config;
@@ -33,15 +30,11 @@ api.interceptors.request.use(
 // API Error Handling
 api.interceptors.response.use(
     (response) => response,
-
     (error) => {
-
         if (error.code === "ECONNABORTED") {
             error.message =
                 "The server took too long to respond. Please try again.";
-        }
-
-        else if (!error.response) {
+        } else if (!error.response) {
             error.message =
                 "Cannot connect to the server. Please check your internet connection.";
         }

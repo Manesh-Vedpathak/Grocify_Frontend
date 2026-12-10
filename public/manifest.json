@@ -17,10 +17,10 @@
       "purpose": "any"
     }
   ],
-  "start_url": ".",
+ "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#168447",
-  "background_color": "#ffffff"
+  "theme_color": "#0a0c10",
+  "background_color": "#0a0c10"
 }
